@@ -31,7 +31,6 @@ def main():
     print("\n📊 PHASE 2: ADVANCED LINEAR REGRESSION")
     print("-" * 70)
     mlr = AdvancedLinearRegression()
-    mlr = AdvancedLinearRegression()
     # mlr.run() returns (df, logs, time)
     mlr_results, _, _ = mlr.run()
     
@@ -45,7 +44,6 @@ def main():
     print("\n🧠 PHASE 4: ADVANCED NEURAL NETWORK")
     print("-" * 70)
     if KERAS_AVAILABLE:
-        nn = AdvancedNeuralNetwork()
         nn = AdvancedNeuralNetwork()
         # nn.run() returns (dict, logs, time)
         nn_results, _, _ = nn.run()
