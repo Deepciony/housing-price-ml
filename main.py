@@ -38,7 +38,8 @@ def main():
     print("\n📈 PHASE 3: ADVANCED POLYNOMIAL REGRESSION")
     print("-" * 70)
     poly = AdvancedPolynomialRegression()
-    poly_results = poly.run()
+    # poly.run() returns (df, logs, time)
+    poly_results, _, _ = poly.run()
     
     # Phase 4: Neural Network
     print("\n🧠 PHASE 4: ADVANCED NEURAL NETWORK")
