@@ -66,7 +66,7 @@ def main():
     print(f"   Best Model:  {mlr_best['Model']}")
     print(f"   R² Score:    {mlr_best['R² Test']:.5f}")
     print(f"   RMSE:        {mlr_best['RMSE']:.5f}")
-    print(f"   CV Score:    {mlr_best['CV Mean']:.5f} (±{mlr_best['CV Std']:.5f})")
+    print(f"   CV Score:    {mlr_best['CV R² (Mean)']:.5f} (±{mlr_best['CV Std']:.5f})")
     
     # Polynomial Best
     poly_best = poly_results.iloc[0]

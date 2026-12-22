@@ -133,8 +133,8 @@ class AdvancedLinearRegression:
         self.execution_time = end_time - start_time
         
         # Ensure results is sorted if multiple (Auto Mode) or just returned (Manual)
-        if not self.results.empty and 'CV Mean' in self.results.columns:
-             self.results = self.results.sort_values(by='CV Mean', ascending=False)
+        if not self.results.empty and 'CV R² (Mean)' in self.results.columns:
+             self.results = self.results.sort_values(by='CV R² (Mean)', ascending=False)
 
         return self.results, self.execution_log, self.execution_time
 
@@ -189,23 +189,11 @@ class AdvancedLinearRegression:
         
         self.best_config[name] = config
         
-        self.results = pd.concat([self.results, pd.DataFrame([{
-            'Model': name,
-            'Alpha': alpha if alpha else (model.alpha_ if hasattr(model, 'alpha_') else 0),
-            'R² Test': r2,
-            'RMSE': rmse,
-            'MAE': mae,
-            'CV R² (Mean)': cross_val_score(model, self.X_train_scaled, self.y_train, cv=5, scoring='r2').mean(),
-            'CV Std': 0
-        }])], ignore_index=True)
-        
-        self.models[name] = model
-        
         cv_scores = cross_val_score(model, self.X_train_scaled, self.y_train, cv=5, scoring='r2')
         
         res = {
             'Model': name,
-            'Alpha': alpha,
+            'Alpha': alpha or 0,
             'R² Test': r2,
             'RMSE': rmse,
             'MAE': mae,

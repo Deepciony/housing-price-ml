@@ -792,9 +792,9 @@ def run_training(selected_models, tuning_params=None):
             
             # Extract Feature Importance (Lasso)
             feat_imp = {}
-            if 'Lasso' in mlr.models:
+            lasso = next((m for name, m in mlr.models.items() if name.startswith('Lasso')), None)
+            if lasso is not None:
                 try:
-                    lasso = mlr.models['Lasso']
                     coefs = lasso.coef_
                     for f, c in zip(mlr.feature_names, coefs):
                         if abs(c) > 0.001:
@@ -818,6 +818,7 @@ def run_training(selected_models, tuning_params=None):
                 "execution_time": mlr_time,
                 "training_log": mlr_logs,
                 "best_model_name": best_mlr['Model'],
+                **({} if l_params else {"comparison_df": mlr_df}),
                 "best_alpha": None, 
                 "feature_importance": feat_imp,
                 "n_features": chart_len, # Added n_features
@@ -1564,15 +1565,15 @@ with tabs[2]:
             if 'comparison_df' in res:
     
                 st.markdown("##### 🏆 ตารางเปรียบเทียบ Auto-Tune")
-                st.markdown("Model ที่มี **CV Mean** สูงสุดคือโมเดลที่เสถียรที่สุดสำหรับข้อมูลชุดนี้")
+                st.markdown("Model ที่มี **CV R² (Mean)** สูงสุดคือโมเดลที่เสถียรที่สุดสำหรับข้อมูลชุดนี้")
                 
                 # Format to show Alpha and CV
                 disp_df = res['comparison_df'].copy()
                 disp_df['Alpha'] = disp_df['Alpha'].apply(lambda x: f"{x:.4f}" if x > 0 else "-")
                 
                 st.dataframe(
-                    disp_df[['Model', 'Alpha', 'CV Mean', 'R² Test', 'RMSE']].style.format({
-                        "CV Mean": "{:.4f}", 
+                    disp_df[['Model', 'Alpha', 'CV R² (Mean)', 'R² Test', 'RMSE']].style.format({
+                        "CV R² (Mean)": "{:.4f}", 
                         "R² Test": "{:.4f}", 
                         "RMSE": "{:.2f}"
                     }), 
